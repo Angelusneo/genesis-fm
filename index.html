@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06162d"><meta name="description" content="GENESIS FM, radio de música generada por IA."><title>GENESIS FM · Radio en directo</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:#f2f7ff; background:#060b17}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% 0%,#173b75 0%,transparent 55%),radial-gradient(ellipse at 0% 50%,#11304f 0%,transparent 55%),#060b17;padding:clamp(16px,5vw,56px)}
+main{max-width:900px;margin:auto} header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
+h1{font-size:clamp(20px,4vw,27px);margin:0;font-weight:650;letter-spacing:-.03em}
+.brand{font-size:12px;font-weight:750;letter-spacing:.18em;color:#8ab9ff;margin-bottom:6px}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(18px,4vw,26px);white-space:nowrap} .small{color:#a7bad7;font-size:12px}
+.panel{padding:clamp(18px,4vw,32px);border:1px solid #6aa9ff38;border-radius:22px;background:linear-gradient(145deg,#142b4bb8,#10192cbc);box-shadow:0 24px 70px #0005,inset 0 1px 0 #ffffff0f;backdrop-filter:blur(16px)}
+.player{display:grid;grid-template-columns: minmax(150px,225px) 1fr;gap:clamp(20px,4vw,36px);align-items:center}
+.cover{aspect-ratio:1;border-radius:17px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2d6cdb,#0d1930 70%);display:grid;place-items:center;position:relative;border:1px solid #a2c9ff36;box-shadow:0 12px 30px #0006}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover}.cover img[hidden]{display:none}
+.radio-icon{width:50%;height:50%;opacity:.9}.radio-icon path,.radio-icon circle{stroke:#dbeaff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.station{color:#9fc3fa;font-size:14px;font-weight:600;margin:0 0 12px}.title{font-size:clamp(23px,4vw,35px);line-height:1.13;margin:0 0 8px;overflow-wrap:anywhere}
+.info{color:#bbcae1;margin:0 0 6px;overflow-wrap:anywhere}.meta{color:#92aacb;font-size:13px;margin:0 0 20px;overflow-wrap:anywhere}
+.progress{height:5px;border-radius:5px;background:#a0bde426;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#1874ff,#70d7ff)}
+.times{display:flex;justify-content:space-between;color:#a7bad7;font-size:12px;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{border:1px solid #75a9ff55;border-radius:12px;padding:12px 18px;background:#2465d6;color:white;font-weight:650;cursor:pointer}
+button:hover{background:#3679ed}button:disabled{opacity:.40;cursor:default}button.secondary{background:#203656}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.status{font-size:13px;color:#a7bad7;flex:1}
+.next{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #a2c9ff20;margin-top:24px;padding-top:18px}
+.next strong{overflow-wrap:anywhere;text-align:right;font-size:14px}
+.source{margin-top:22px;display:grid;gap:10px}.source label{font-size:13px;color:#bbcae1}.source-row{display:flex;gap:9px}
+input{flex:1;min-width:0;background:#0a1427;color:#e3edff;border:1px solid #6aa9ff45;border-radius:10px;padding:11px 12px}.notice{font-size:12px;color:#a7bad7;line-height:1.5;margin:0}
+.technical{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;color:#a7bad7;font-size:12px}
+@media(max-width:540px){.player{grid-template-columns:1fr}.cover{width:min(190px,65%);justify-self:center}.source-row{flex-direction:column}.clock{font-size:17px}.next{align-items:flex-start}}
+
+[hidden]{display:none!important}
+h1{font-size:clamp(25px,5vw,36px);font-weight:780;letter-spacing:-.04em}
+.fm{color:#6ebaff}.station{display:flex;align-items:center;gap:8px;color:#b9d8ff;letter-spacing:.025em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#56e3a8;box-shadow:0 0 14px #56e3a850;flex:none}
+.panel{background:linear-gradient(145deg,#143f82a6,#0b182cda 48%,#101b38c2);border:1px solid #599aff62;border-radius:26px}
+button{background:linear-gradient(135deg,#2372ff,#174ac4);border:1px solid #83b9ff66;min-height:44px}
+button:focus-visible{outline:2px solid #b1dbff;outline-offset:3px}
+#sourceMessage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+@media(max-width:540px){main{max-width:390px}.player{gap:20px;text-align:center}.cover{width:min(230px,82%)}.station,.actions{justify-content:center}.actions .status{flex-basis:100%}.next strong{text-align:right}.next{text-align:left}.panel{padding:20px}.fm{color:#6ebaff}}
+</style></head>
+<body><main>
+<header><div><h1 id="station">GENESIS <span class="fm">FM</span></h1></div><div style="text-align:right"><div class="clock" id="clock">--:--:--</div><div class="small">Hora local</div></div></header>
+<section class="panel">
+  <div class="player">
+    <div class="cover">
+      <svg class="radio-icon" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="6"/><path d="M32 58a18 18 0 0 1 0-26m26 0a18 18 0 0 1 0 26M22 68a32 32 0 0 1 0-46m46 0a32 32 0 0 1 0 46"/></svg>
+      <img id="cover" hidden alt="Portada incorporada en el archivo">
+    </div>
+    <div><div class="station"><span class="live-dot"></span> En emisión</div><h2 class="title" id="title">Cargando emisora…</h2>
+      <p class="info" id="artist"></p><p class="meta" id="album"></p>
+      <div class="progress" role="progressbar" aria-label="Posición teórica de emisión" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="fill" style="width:0%"></div></div>
+      <div class="times"><span id="elapsed">0:00</span><span id="length">0:00</span></div>
+      <div class="actions"><button id="tune" disabled>Sintonizar</button><span class="status" id="status" aria-live="polite">Conectando con GENESIS FM…</span></div>
+    </div>
+  </div>
+  <div class="next"><span class="small">Siguiente canción</span><strong id="next">—</strong></div>
+  <div class="technical" hidden><span id="revision">—</span><span id="scheduled">—</span><span id="drift"></span></div>
+</section>
+<div class="source" id="sourceMessage" hidden><p class="notice" id="sourceStatus" role="status"></p><button class="secondary" id="retry">Volver a conectar</button></div>
+<audio id="audio" preload="auto"></audio>
+</main><script>
+/* Contrato independiente: usado por el reproductor de prueba y sus tests. */
+(function(root) {
+  "use strict";
+  function validBase(base) {
+    if (base === null) return true;
+    try {
+      const u = new URL(base);
+      return u.protocol === "https:" && !u.username && !u.password && !u.search && !u.hash;
+    } catch { return false; }
+  }
+  function validate(m) {
+    if (!m || m.schema !== 1 || !m.station || typeof m.station.name !== "string" ||
+        !Array.isArray(m.programs) || !m.programs.length) throw Error("Formato de programación no compatible.");
+    let previous = -Infinity;
+    for (const p of m.programs) {
+      if (!Number.isSafeInteger(p.effective_from_ms) || p.effective_from_ms <= previous ||
+          typeof p.revision !== "string" || !validBase(p.audio_base_url) ||
+          !Array.isArray(p.tracks) || !p.tracks.length) throw Error("Programación incompleta o desordenada.");
+      previous = p.effective_from_ms;
+      let total = 0;
+      for (const t of p.tracks) {
+        if (!Number.isSafeInteger(t.duration_ms) || t.duration_ms < 1000 ||
+            !/^audio\/[a-f0-9]{64}\.mp3$/.test(t.object_key) ||
+            typeof t.title !== "string" ||
+            (t.cover_key != null && !/^portadas\/[a-f0-9]{64}\.jpg$/.test(t.cover_key)))
+          throw Error("Canción no válida.");
+        total += t.duration_ms;
+      }
+      if (!Number.isSafeInteger(total) || total !== p.cycle_duration_ms) throw Error("Duración total incorrecta.");
+    }
+    return m;
+  }
+  function current(m, now) {
+    const p = [...m.programs].reverse().find(x => x.effective_from_ms <= now);
+    if (!p) return null;
+    const since = now - p.effective_from_ms;
+    const cycle = Math.floor(since / p.cycle_duration_ms);
+    const phase = since % p.cycle_duration_ms;
+    let offset = phase;
+    for (let i=0; i<p.tracks.length; i++) {
+      const t = p.tracks[i];
+      if (offset < t.duration_ms) {
+        const following = m.programs.find(x => x.effective_from_ms > now);
+        const naturalEnd = now + t.duration_ms - offset;
+        const end = Math.min(naturalEnd, following ? following.effective_from_ms : Infinity);
+        const nextTrack = following && following.effective_from_ms <= naturalEnd
+          ? following.tracks[0] : p.tracks[(i+1) % p.tracks.length];
+        return {program:p, track:t, index:i, cycle, offset, endsAt:end, nextTrack,
+                key:p.revision + ":" + cycle + ":" + i};
+      }
+      offset -= t.duration_ms;
+    }
+    throw Error("Programación incoherente.");
+  }
+  function assetURL(p,key,local) {
+    if (!key) return null;
+    if (local) return "/" + key;
+    if (!p.audio_base_url) throw Error("La programación no tiene una URL de audio en la nube.");
+    return p.audio_base_url.replace(/\/$/,"") + "/" + key;
+  }
+  const api = {validate,current,assetURL};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.RadioVirtual = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const audio=$("audio"), tune=$("tune");
+const source=new URL("estacion.json",document.baseURI).href;
+let manifest=null, localMode=false, listening=false, loadedKey=null, displayKey=null;
+let loadSequence=0, generation=0, retryAt=0, lastMediaAttempt=0, initialSeek=false, busySeek=false, lastCorrection=0, playBlocked=false, loadFailure=false;
+const fmt=ms=>{const s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function state(text){if($("status").textContent!==text)$("status").textContent=text}
+function clearAudio(){generation++;audio.pause();audio.muted=true;audio.removeAttribute("src");audio.load();loadedKey=null;initialSeek=false;busySeek=false;loadFailure=false;playBlocked=false;retryAt=0}
+function stop(){listening=false;clearAudio();tune.textContent="Sintonizar";state("Emisión detenida en este dispositivo.")}
+function showError(message){$("sourceStatus").textContent=message;$("sourceMessage").hidden=false;}
+async function load(url, local, refresh=false){
+  const n=++loadSequence;
+  try{
+    if(!local && new URL(url).protocol!=="https:")throw Error("La dirección del JSON ha de ser HTTPS.");
+    const resp=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(10000)});
+    if(!resp.ok)throw Error("HTTP "+resp.status);
+    const m=RadioVirtual.validate(await resp.json());
+    if(n!==loadSequence)return;
+    if(!local && m.programs.some(p=>!p.audio_base_url))throw Error("El JSON contiene programación sin configurar para la nube.");
+    if(!refresh){stop();displayKey=null;}
+    manifest=m;localMode=local;tune.disabled=false;
+    $("sourceMessage").hidden=true;$("sourceStatus").textContent="";
+    if(!listening)state("Pulsa Sintonizar para escuchar la emisión.");
+    tick();
+  } catch(e){
+    if(n!==loadSequence)return;
+    showError("No se pudo cargar: "+e.message+(manifest?" · Se conserva la programación válida anterior.":""));
+    if(!manifest){$("title").textContent="No hay programación cargada";state("No se ha podido cargar la programación. Vuelve a conectar.");}
+  }
+}
+function attemptPlay(g){
+  audio.play().catch(e=>{
+    if(g!==generation||!listening)return;
+    if(e.name==="NotAllowedError"){playBlocked=true;audio.muted=true;state("El navegador requiere pulsar Sintonizar de nuevo.");tune.textContent="Reanudar";}
+    else if(e.name!=="AbortError"){loadFailure=true;retryAt=Date.now()+8000;state("Audio no disponible. Reintentando…");}
+  });
+}
+function loadTrack(pos){
+  const g=++generation;
+  loadedKey=pos.key;
+  audio.muted=true;initialSeek=false;busySeek=false;playBlocked=false;loadFailure=false;retryAt=0;lastMediaAttempt=Date.now();
+  audio.src=RadioVirtual.assetURL(pos.program,pos.track.object_key,localMode);
+  audio.load();state("Sintonizando…");attemptPlay(g);
+}
+function getPosition(){return manifest?RadioVirtual.current(manifest,Date.now()):null}
+function align(pos, force=false){
+  if(!pos||loadedKey!==pos.key||audio.readyState<1||audio.seeking||!Number.isFinite(audio.duration)) return;
+  const target=pos.offset/1000;
+  if(target>=audio.duration-.02){audio.muted=true;return;}
+  if(force||Math.abs(audio.currentTime-target)>1.8){
+    if(!force&&Date.now()-lastCorrection<3000)return;
+    lastCorrection=Date.now();initialSeek=true;busySeek=true;audio.muted=true;
+    try{audio.currentTime=target;if(!audio.seeking){busySeek=false;audio.muted=playBlocked;}}catch(e){initialSeek=false;busySeek=false;state("No se puede buscar la posición de audio.");}
+  }else if(initialSeek&&!busySeek){audio.muted=playBlocked;}
+}
+audio.addEventListener("loadedmetadata",()=>{if(listening)align(getPosition(),true)});
+audio.addEventListener("seeked",()=>{busySeek=false;if(listening&&initialSeek&&getPosition()?.key===loadedKey)audio.muted=playBlocked;});
+audio.addEventListener("error",()=>{if(listening&&loadedKey){loadFailure=true;retryAt=Date.now()+8000;audio.muted=true;state("No se puede reproducir este archivo. Reintentando…");}});
+audio.addEventListener("waiting",()=>{if(listening&&!loadFailure&&!playBlocked)state("Cargando audio…")});
+audio.addEventListener("ended",tick);
+function tick(){
+  const now=Date.now();$("clock").textContent=new Date(now).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  if(!manifest)return;
+  if($("station").textContent!==manifest.station.name)$("station").textContent=manifest.station.name;
+  const pos=RadioVirtual.current(manifest,now);
+  const upcoming=manifest.programs.find(p=>p.effective_from_ms>now);
+  $("scheduled").textContent=upcoming?"Cambio previsto: "+new Date(upcoming.effective_from_ms).toLocaleString("es-ES"):"Programación en bucle";
+  if(!pos){
+    $("title").textContent="Emisión aún no iniciada";$("artist").textContent="";$("album").textContent="";$("next").textContent="—";$("cover").hidden=true;
+    if(loadedKey)clearAudio();
+    return;
+  }
+  if(displayKey!==pos.key){
+    displayKey=pos.key;$("title").textContent=pos.track.title;$("artist").textContent=pos.track.artist||"Artista no indicado";
+    $("album").textContent=[pos.track.album,pos.track.year].filter(Boolean).join(" · ");
+    $("next").textContent=[pos.nextTrack.artist,pos.nextTrack.title].filter(Boolean).join(" — ");
+    $("revision").textContent="Pista "+(pos.index+1)+"/"+pos.program.tracks.length+" · Ciclo "+(pos.cycle+1);
+    const cover=RadioVirtual.assetURL(pos.program,pos.track.cover_key,localMode);$("cover").hidden=!cover;
+    if(cover)$("cover").src=cover;else $("cover").removeAttribute("src");
+  }
+  const percent=100*pos.offset/pos.track.duration_ms;
+  $("fill").style.width=percent+"%";$("progress").setAttribute("aria-valuenow",String(Math.round(percent)));
+  $("elapsed").textContent=fmt(pos.offset);$("length").textContent=fmt(pos.track.duration_ms);
+  if(!listening){$("drift").textContent="";return;}
+  if(loadedKey!==pos.key){loadTrack(pos);return;}
+  if(playBlocked)return;
+  if(loadFailure){if(now>=retryAt)loadTrack(pos);return;}
+  if(!initialSeek&&now-lastMediaAttempt>15000){loadTrack(pos);return;}
+  if(audio.readyState>=1&&!initialSeek)align(pos,true);
+  else if(initialSeek&&!busySeek&&audio.readyState>=2)align(pos,false);
+  if(!audio.paused&&!audio.muted&&audio.readyState>=3){
+    state("En directo");
+    $("drift").textContent="Desfase: "+Math.abs(audio.currentTime-pos.offset/1000).toFixed(2)+" s";
+  }else if(audio.ended&&pos.offset<pos.track.duration_ms-500){state("Esperando el siguiente punto de emisión…");}
+}
+$("cover").addEventListener("error",()=>{$("cover").hidden=true});
+tune.addEventListener("click",()=>{
+  if(playBlocked){playBlocked=false;tune.textContent="Desintonizar";const pos=getPosition();if(pos){if(loadedKey===pos.key)attemptPlay(generation);else loadTrack(pos);}return;}
+  if(listening)stop();else{listening=true;tune.textContent="Desintonizar";state("Sintonizando…");tick();}
+});
+$("retry").addEventListener("click",()=>load(source,false,!!manifest));
+setInterval(tick,250);
+setInterval(()=>load(source,false,!!manifest),60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+load(source,false);
+</script></body></html>
