@@ -4,67 +4,8 @@
     "id": "radio-ef90ab49faf4",
     "name": "GENESIS FM"
   },
-  "generated_at_utc": "2026-12-30T05:49:03.828Z",
+  "generated_at_utc": "2026-12-30T09:02:11.828Z",
   "programs": [
-    {
-      "effective_from_ms": 1798597074621,
-      "effective_from_utc": "2026-12-30T02:17:54.621Z",
-      "audio_base_url": "https://angelusneo.github.io/genesis-fm",
-      "cycle_duration_ms": 1431753,
-      "tracks": [
-        {
-          "id": "1904f78c4c014ecbfd1e06f9d12fd4d779fa5adfdce30149cf2c073c01f751c5",
-          "object_key": "audio/1904f78c4c014ecbfd1e06f9d12fd4d779fa5adfdce30149cf2c073c01f751c5.mp3",
-          "duration_ms": 204673,
-          "title": "Amor de Juvend",
-          "artist": "",
-          "album": "Donde habitan los recuerdos",
-          "year": "2024",
-          "cover_key": "portadas/1904f78c4c014ecbfd1e06f9d12fd4d779fa5adfdce30149cf2c073c01f751c5.jpg"
-        },
-        {
-          "id": "e02a806fe2354390ea426ecd5c4979437d49342841e791e622be5da6af7cd90a",
-          "object_key": "audio/e02a806fe2354390ea426ecd5c4979437d49342841e791e622be5da6af7cd90a.mp3",
-          "duration_ms": 166000,
-          "title": "Dulce Jazmin",
-          "artist": "",
-          "album": "Donde habitan los recuerdos",
-          "year": "2024",
-          "cover_key": "portadas/e02a806fe2354390ea426ecd5c4979437d49342841e791e622be5da6af7cd90a.jpg"
-        },
-        {
-          "id": "182d2f258cb1486b4e4c16784ff153977a1546d4a909cdc023e23199d7ad4902",
-          "object_key": "audio/182d2f258cb1486b4e4c16784ff153977a1546d4a909cdc023e23199d7ad4902.mp3",
-          "duration_ms": 428680,
-          "title": "El silencio de los dos",
-          "artist": "",
-          "album": "Donde habitan los recuerdos",
-          "year": "2026",
-          "cover_key": "portadas/182d2f258cb1486b4e4c16784ff153977a1546d4a909cdc023e23199d7ad4902.jpg"
-        },
-        {
-          "id": "cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42",
-          "object_key": "audio/cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42.mp3",
-          "duration_ms": 353200,
-          "title": "La razón se fue de copas",
-          "artist": "",
-          "album": "Amores y otros pecados",
-          "year": "2026",
-          "cover_key": "portadas/cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42.jpg"
-        },
-        {
-          "id": "b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9",
-          "object_key": "audio/b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9.mp3",
-          "duration_ms": 279200,
-          "title": "Una silla vacía",
-          "artist": "",
-          "album": "Una silla vacía",
-          "year": "2026",
-          "cover_key": "portadas/b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9.jpg"
-        }
-      ],
-      "revision": "28b2cb346f6f4af74ccc"
-    },
     {
       "effective_from_ms": 1798613623257,
       "effective_from_utc": "2026-12-30T06:53:43.257Z",
@@ -133,6 +74,75 @@
         }
       ],
       "revision": "6cee4a5e07c59f3a382b"
+    },
+    {
+      "effective_from_ms": 1798622425895,
+      "effective_from_utc": "2026-12-30T09:20:25.895Z",
+      "audio_base_url": "https://angelusneo.github.io/genesis-fm",
+      "cycle_duration_ms": 1718113,
+      "tracks": [
+        {
+          "id": "cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42",
+          "object_key": "audio/cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42.mp3",
+          "duration_ms": 353200,
+          "title": "La razón se fue de copas",
+          "artist": "",
+          "album": "Amores y otros pecados",
+          "year": "2026",
+          "cover_key": "portadas/cd2622dd40a4c063902130d36f48e3722c6b0e8896b9aca0a8b7b0d590b48b42.jpg"
+        },
+        {
+          "id": "b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9",
+          "object_key": "audio/b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9.mp3",
+          "duration_ms": 279200,
+          "title": "Una silla vacía",
+          "artist": "",
+          "album": "Una silla vacía",
+          "year": "2026",
+          "cover_key": "portadas/b33e5f334ac144ac908d09294fc8bffd0175d529147a1a86cedc014c570e74a9.jpg"
+        },
+        {
+          "id": "527ca785ddc7b607f6e16ee8d21442e88becc78c95d54b41e6676f1e4cb92d4d",
+          "object_key": "audio/527ca785ddc7b607f6e16ee8d21442e88becc78c95d54b41e6676f1e4cb92d4d.mp3",
+          "duration_ms": 287840,
+          "title": "La culpa fue de agosto",
+          "artist": "",
+          "album": "Amores y otros pecados",
+          "year": "2026",
+          "cover_key": "portadas/527ca785ddc7b607f6e16ee8d21442e88becc78c95d54b41e6676f1e4cb92d4d.jpg"
+        },
+        {
+          "id": "5270bf402df57eff292ba4de0f2cbb94c7e0518d63554177e4ed44c489c98455",
+          "object_key": "audio/5270bf402df57eff292ba4de0f2cbb94c7e0518d63554177e4ed44c489c98455.mp3",
+          "duration_ms": 204673,
+          "title": "Amor de Juvend",
+          "artist": "",
+          "album": "El Jardin",
+          "year": "2024",
+          "cover_key": "portadas/5270bf402df57eff292ba4de0f2cbb94c7e0518d63554177e4ed44c489c98455.jpg"
+        },
+        {
+          "id": "ef82e503824d82f5057d82fd04414062cd602a954741723bfc20c02f4ecccc90",
+          "object_key": "audio/ef82e503824d82f5057d82fd04414062cd602a954741723bfc20c02f4ecccc90.mp3",
+          "duration_ms": 166000,
+          "title": "Dulce Jazmin",
+          "artist": "",
+          "album": "El Jardin",
+          "year": "2024",
+          "cover_key": "portadas/ef82e503824d82f5057d82fd04414062cd602a954741723bfc20c02f4ecccc90.jpg"
+        },
+        {
+          "id": "33987d8fa70fac54f06b6a3035a8513ad4bcf999c6c01074f73a13e659c68b84",
+          "object_key": "audio/33987d8fa70fac54f06b6a3035a8513ad4bcf999c6c01074f73a13e659c68b84.mp3",
+          "duration_ms": 427200,
+          "title": "El silencio de los dos",
+          "artist": "",
+          "album": "Donde habitan los recuerdos",
+          "year": "2026",
+          "cover_key": "portadas/33987d8fa70fac54f06b6a3035a8513ad4bcf999c6c01074f73a13e659c68b84.jpg"
+        }
+      ],
+      "revision": "d3fe544967318a82073e"
     }
   ]
 }
